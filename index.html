@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You've Been Named — Week 11 Engagement Activity</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: #f4f2ef;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  .outer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background-color: #1a3a5c;
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+  }
+  .page-header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a8c4e0;
+    margin-bottom: 8px;
+  }
+  .page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: #d0e4f5;
+    line-height: 1.6;
+  }
+
+  /* ── How this works ── */
+  .how-box {
+    background: #fff;
+    border: 1px solid #e2ddd7;
+    border-left: 4px solid #1a3a5c;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #3a3530;
+  }
+  .how-box strong { color: #1a3a5c; }
+
+  /* ── Section headers ── */
+  .section-head {
+    background-color: #1a3a5c;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .section-body {
+    background: #fff;
+    border: 1px solid #e2ddd7;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+
+  /* ── Scenario ── */
+  .scenario-alert {
+    background: #fff5f5;
+    border: 1px solid #f5c6c6;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .scenario-alert .alert-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c0392b;
+    margin-bottom: 4px;
+  }
+  .scenario-alert p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  p.body-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #3a3530;
+    margin-bottom: 14px;
+  }
+  p.body-text:last-child { margin-bottom: 0; }
+
+  /* ── Timeline ── */
+  .timeline { margin-top: 4px; }
+  .t-row {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+  .t-row:last-child { padding-bottom: 0; }
+  .t-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 16px;
+    padding-top: 5px;
+  }
+  .t-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #c0392b;
+    flex-shrink: 0;
+  }
+  .t-line {
+    width: 2px;
+    background: #e2ddd7;
+    flex: 1;
+    margin-top: 5px;
+  }
+  .t-row:last-child .t-line { display: none; }
+  .t-time {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c0392b;
+    margin-bottom: 3px;
+  }
+  .t-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #4a4540;
+  }
+
+  /* ── Stats ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 22px 0 8px;
+  }
+  .stat-box {
+    background: #f4f2ef;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a3a5c;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num.red { color: #c0392b; }
+  .stat-lbl {
+    font-size: 11px;
+    color: #8a8078;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .stat-note {
+    font-size: 13px;
+    color: #7a6e62;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* ── Reflection prompts ── */
+  .prompt-block {
+    margin-bottom: 22px;
+    border: 1px solid #e2ddd7;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .prompt-block:last-child { margin-bottom: 0; }
+
+  .prompt-head {
+    background: #e8f0fa;
+    padding: 10px 16px;
+    border-bottom: 1px solid #d0dce8;
+  }
+  .prompt-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2c5f8a;
+    margin-bottom: 3px;
+  }
+  .prompt-q {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a3a5c;
+    line-height: 1.4;
+  }
+
+  .prompt-body { padding: 14px 16px; }
+
+  .prompt-instruction {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #5a5248;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #faf9f7;
+    border: 1px solid #d9d4cc;
+    border-radius: 6px;
+    padding: 10px 14px;
+    resize: vertical;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: #1a3a5c;
+    background: #fff;
+  }
+  textarea::placeholder {
+    color: #b0a898;
+    font-style: italic;
+  }
+
+  /* ── Copy reminder ── */
+  .copy-reminder {
+    background: #fdf6e3;
+    border: 1px solid #f0c040;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #5a4a00;
+  }
+  .copy-reminder strong { color: #3a3000; }
+
+  /* ── Closing note ── */
+  .closing {
+    background: #fff;
+    border: 1px solid #e2ddd7;
+    border-left: 4px solid #c0392b;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #3a3530;
+    margin-bottom: 24px;
+  }
+  .closing strong { color: #1a1a1a; }
+
+  /* ── Footer ── */
+  .page-footer {
+    background-color: #1a3a5c;
+    color: #a8c4e0;
+    text-align: center;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .page-footer strong { color: #fff; }
+</style>
+</head>
+<body>
+<div class="outer">
+
+  <!-- Header -->
+  <div class="page-header">
+    <p class="eyebrow">CRJU 3251 &bull; Week 11 &bull; Engagement Activity</p>
+    <h1>You&rsquo;ve Been Named.</h1>
+    <p>A perspective-taking exercise on viral justice and due process &mdash; approximately 20 minutes</p>
+  </div>
+
+  <!-- How this works -->
+  <div class="how-box">
+    <strong>How this works:</strong> Read through the scenario and timeline below, then type your responses directly into the four reflection boxes. When you are finished, copy each response and paste all four into the Canvas submission assignment. <strong>Your responses will not be saved if you close this page</strong> &mdash; copy them before you leave.
+  </div>
+
+  <!-- THE SCENARIO -->
+  <div class="section-head">The Scenario</div>
+  <div class="section-body">
+
+    <div class="scenario-alert">
+      <div class="alert-label">You are not a suspect. You are not guilty.</div>
+      <p>You are someone who ended up in the wrong place in the story &mdash; and now a crowd of strangers has decided you might be responsible for a crime.</p>
+    </div>
+
+    <p class="body-text">A college student in your city has gone missing. You knew her &mdash; not well, but you were in the same social circle, and you were one of the last people seen talking to her at a party the night she disappeared. You were not questioned by police. You cooperated fully when they reached out. You have an alibi.</p>
+
+    <p class="body-text">Two weeks later, a true crime podcast releases an episode about the case. The hosts describe you as someone who was &ldquo;seen with the victim shortly before she vanished&rdquo; and note that you have &ldquo;not spoken publicly about what you know.&rdquo; A Reddit thread appears. Within 48 hours, 4,000 people are discussing whether you are responsible.</p>
+
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-head">What Happens Next</div>
+  <div class="section-body">
+    <div class="timeline">
+
+      <div class="t-row">
+        <div class="t-spine"><div class="t-dot"></div><div class="t-line"></div></div>
+        <div>
+          <div class="t-time">Hour 6</div>
+          <div class="t-text">Your full name, employer, and neighborhood appear in the Reddit thread. Someone posts a photo from your public Instagram.</div>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-spine"><div class="t-dot"></div><div class="t-line"></div></div>
+        <div>
+          <div class="t-time">Hour 14</div>
+          <div class="t-text">Your employer receives an email from an anonymous account stating that you are a &ldquo;person of interest&rdquo; in a missing persons case and asking whether they are &ldquo;aware of who they employ.&rdquo;</div>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-spine"><div class="t-dot"></div><div class="t-line"></div></div>
+        <div>
+          <div class="t-time">Day 2</div>
+          <div class="t-text">You are placed on administrative leave pending an HR review. Your manager says they have to take the allegation seriously. You have not been charged with anything. Police have not named you publicly.</div>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-spine"><div class="t-dot"></div><div class="t-line"></div></div>
+        <div>
+          <div class="t-time">Day 5</div>
+          <div class="t-text">The missing student is found alive. She had left voluntarily after a mental health crisis and asked not to be located. A different person &mdash; someone with no connection to you &mdash; had been helping her. The Reddit thread moves on. Your name remains attached to thousands of posts describing you as a suspect.</div>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-spine"><div class="t-dot"></div></div>
+        <div>
+          <div class="t-time">Week 3</div>
+          <div class="t-text">You are not reinstated. HR says the review is &ldquo;ongoing.&rdquo; When you search your name, the Reddit thread is the third result.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num red">4,200</div>
+        <div class="stat-lbl">Reddit posts naming you</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">0</div>
+        <div class="stat-lbl">Formal charges filed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">0</div>
+        <div class="stat-lbl">Legal remedies available</div>
+      </div>
+    </div>
+    <p class="stat-note">The crowd reached a verdict. It imposed consequences. It moved on. You did not move on.</p>
+
+  </div>
+
+  <!-- REFLECTIONS -->
+  <div class="section-head">Reflection Prompts</div>
+  <div class="section-body">
+
+    <p style="font-size: 13px; color: #7a6e62; font-style: italic; margin-bottom: 20px;">Type your responses directly into the boxes below. Copy all four responses before closing this page and paste them into the Canvas submission assignment.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <div class="prompt-num">Reflection 1</div>
+        <div class="prompt-q">What recourse do you have?</div>
+      </div>
+      <div class="prompt-body">
+        <p class="prompt-instruction">Think through your actual options. You can try to respond publicly, contact Reddit, hire a lawyer, talk to your employer. Walk through what each option realistically gets you &mdash; and what it costs.</p>
+        <textarea placeholder="Type your response here..."></textarea>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <div class="prompt-num">Reflection 2</div>
+        <div class="prompt-q">What did the crowd&rsquo;s process lack?</div>
+      </div>
+      <div class="prompt-body">
+        <p class="prompt-instruction">The formal criminal justice system &mdash; for all its flaws &mdash; has specific safeguards this scenario did not. Identify at least three things the crowd&rsquo;s process was missing that a formal process would have required.</p>
+        <textarea placeholder="Type your response here..."></textarea>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <div class="prompt-num">Reflection 3</div>
+        <div class="prompt-q">Does the outcome change the evaluation?</div>
+      </div>
+      <div class="prompt-body">
+        <p class="prompt-instruction">Now imagine the scenario differently: the missing student is never found. Six months later the person who harmed her is identified &mdash; and it is someone in your friend group, not you. The crowd&rsquo;s process was exactly the same. Does the different outcome change your ethical evaluation of what the crowd did? Why or why not?</p>
+        <textarea placeholder="Type your response here..."></textarea>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <div class="prompt-num">Reflection 4</div>
+        <div class="prompt-q">Apply Monroe&rsquo;s framework</div>
+      </div>
+      <div class="prompt-body">
+        <p class="prompt-instruction">The podcast described you as someone &ldquo;seen with the victim shortly before she vanished.&rdquo; Monroe argues that true crime exists in genuine ethical tension &mdash; it can produce real value while also causing real harm. Using her framework, evaluate that specific production decision. Was it defensible journalism? What would a harm-minimization standard have required instead?</p>
+        <textarea placeholder="Type your response here..."></textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Copy reminder -->
+  <div class="copy-reminder">
+    <strong>Before you leave this page:</strong> Copy your response from each reflection box above and paste all four into the <strong>Week 11 Engagement Activity</strong> submission assignment in Canvas. Your typed responses will not be saved if you close or refresh this page.
+  </div>
+
+  <!-- Closing note -->
+  <div class="closing">
+    <strong>One more thought.</strong> The scenario is fictional. The harms it describes are not. The Washington Post documented people who lost jobs, received death threats, and carry permanent reputational damage &mdash; people who had the same recourse you just mapped out. The discomfort you felt working through this is what those people lived with after the crowd moved on.
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    <strong>Week 11 Engagement Activity</strong> &bull; CRJU 3251 &bull; Due Monday, April 13 at 11:59 PM MT
+  </div>
+
+</div>
+</body>
+</html>
